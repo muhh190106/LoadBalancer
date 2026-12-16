@@ -1,0 +1,14 @@
+{
+    "workbench.colorTheme": "Dark Modern",
+    "editor.fontFamily": "'JetBrains Mono', Menlo, monospace",
+    "terminal.integrated.fontSize": 14,
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": "active",
+    "[go]": {
+        "editor.defaultFormatter": "golang.go",
+        "editor.formatOnSave": true
+    },
+    "gopls": {
+        "ui.semanticTokens": true
+    }
+}
