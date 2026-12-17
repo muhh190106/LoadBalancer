@@ -1,0 +1,16 @@
+Aula 01 - Round Robin em Go
+
+Configurei o Go no Mac e rodei meu primeiro programa pelo terminal. Usei
+uma lista de servidores pra praticar slices, len, for, := e return.
+
+Na função escolherServidor, calculei requisicao % len(servidores) pra
+descobrir o índice. Com A e B, as requisições pares foram pra A e as
+ímpares pra B. Com os quatro servidores do main.go, o índice vai de 0 a 3
+e volta pro 0. Oito requisições dão duas voltas na lista.
+
+Também testei a lista vazia. O if na main mostra "Nenhum servidor disponível"
+e encerra o programa antes de calcular o resto da divisão por zero.
+
+Pra rodar de novo, é só usar go run main.go na pasta aula-01. Deve aparecer
+A, B, C e D duas vezes, um servidor por linha. Essa é a função que vou usar
+no balanceador pra escolher o servidor de destino.
