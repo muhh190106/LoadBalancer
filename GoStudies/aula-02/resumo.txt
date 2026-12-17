@@ -1,0 +1,29 @@
+Aula 02 - Primeira conexão TCP em Go
+
+Comecei com dois terminais no Mac. Deixei o primeiro escutando em
+127.0.0.1:9090 com nc -l 127.0.0.1 9090 e conectei pelo segundo com
+nc 127.0.0.1 9090. Mandei uma mensagem de cada lado e vi que os dois
+podiam enviar e receber pela mesma conexão.
+
+Em Go, usei net.Listen pra escutar na porta 9090 e listener.Accept() pra
+esperar o cliente. O listener fica escutando. O conn que sai do Accept
+é a conexão com aquele cliente. Chequei err nas duas chamadas. Na
+primeira versão, usei defer pra fechar a conexão e a escuta no fim da main.
+
+No meu teste, conn.RemoteAddr() mostrou 127.0.0.1:58910. A porta 58910
+foi escolhida pelo Mac pro cliente e pode mudar no próximo teste.
+Usei fmt.Println pra mostrar esse endereço no servidor e
+fmt.Fprintln(conn, ...) pra mandar "Oi do servidor Go!" pro nc. A
+mensagem apareceu no terminal do cliente, e a conexão fechou.
+
+A primeira versão mandava a saudação uma vez e encerrava. Coloquei
+listener.Accept() dentro de um for e passei a chamar conn.Close() logo
+depois da saudação. Mantive o defer listener.Close() pro fim da main.
+Testei de novo com o nc e consegui receber a saudação em novas conexões
+sem precisar reiniciar o servidor. Ele atende um cliente por vez.
+
+Pra repetir, rode go run main.go na pasta aula-02 e depois
+nc 127.0.0.1 9090 em outro terminal. Rode o nc de novo pra abrir outra
+conexão com o mesmo servidor.
+
+Na Aula 03, vou ler o que o cliente manda e devolver os mesmos bytes.
