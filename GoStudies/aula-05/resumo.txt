@@ -1,0 +1,15 @@
+Aula 05 - Ler uma requisição HTTP em partes
+
+Usei printf e nc pra mandar o GET e, três segundos depois, mandar
+o Host e a linha em branco pela mesma conexão. Na primeira versão,
+o Go fazia só um Read e respondia antes de receber o Host. Por isso,
+só o GET aparecia no terminal.
+
+Coloquei o Read dentro de um for e usei append pra juntar os bytes de
+buffer[:n] em requisicao. O buffer recebe o pedaço de cada leitura.
+A variável requisicao guarda tudo que já chegou. Usei bytes.Contains
+pra procurar \r\n\r\n, que marca o fim dos cabeçalhos.
+
+Se o Read termina antes de o marcador chegar, o servidor fecha aquela
+conexão e volta ao Accept(). Rodei o teste de novo e dessa vez o Go
+mostrou o GET e o Host antes de responder.
