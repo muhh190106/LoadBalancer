@@ -1,0 +1,15 @@
+Aula 04 - Primeira resposta HTTP em Go
+
+Abri http://127.0.0.1:9090/aula-04 no Safari e vi no terminal
+o GET /aula-04 HTTP/1.1. Nessa primeira linha, GET é o método,
+/aula-04 é o caminho e HTTP/1.1 é a versão do protocolo.
+
+Antes de o servidor responder, o Safari mandou o mesmo GET quatro vezes,
+cada vez por uma conexão com uma porta de origem diferente. Depois que
+montei a resposta com 200 OK, o Safari mostrou "Oi" e também fez um
+pedido separado pra /favicon.ico, o ícone da aba.
+
+Usei curl -i pra ver os cabeçalhos junto com o corpo. Troquei o
+Content-Length fixo por len(corpo) e testei com "Ola, Go!" e "Olá, Go!".
+O primeiro deu 8 bytes e o segundo deu 9, porque o á ocupa dois bytes
+em UTF-8.
