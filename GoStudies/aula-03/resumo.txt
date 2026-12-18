@@ -1,0 +1,12 @@
+Aula 03 - Servidor de eco em Go
+
+Usei conn.Read(buffer) pra ler o que o cliente mandava pelo nc. Criei um
+buffer de 1024 bytes, e o Read devolvia em n quantos bytes tinha lido
+naquela chamada. Quando digitei "oi" e apertei Enter, o servidor recebeu
+três bytes: o, i e a quebra de linha.
+
+Usei conn.Write(buffer[:n]) pra devolver só os bytes que chegaram.
+Depois coloquei a leitura dentro de um for e consegui mandar mais de
+uma mensagem pela mesma conexão. Quando fechei o nc, o servidor saiu
+do laço de leitura, fechou aquela conexão e voltou ao Accept() pra
+esperar o próximo cliente.
